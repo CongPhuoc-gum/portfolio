@@ -4,95 +4,180 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Phan Công Phước — Portfolio | Fresher Fullstack Developer</title>
+<meta name="description" content="Portfolio của Phan Công Phước — Fresher Full-Stack Developer tại Đà Nẵng. Dự án OJT (ASP.NET Core + React) và website giới thiệu sản phẩm Bà Lan.">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color:#252525; background:#f4f6f8; line-height:1.55; }
-  .wrap { max-width:880px; margin:0 auto; background:#fff; min-height:100vh; box-shadow:0 0 18px rgba(0,0,0,.08); }
-  header { display:flex; justify-content:space-between; align-items:flex-start; padding:38px 44px 0; }
-  h1 { font-size:32px; color:#1f3863; line-height:1.1; }
-  .subtitle { font-size:13px; font-weight:700; color:#595959; letter-spacing:2px; margin-top:7px; }
-  .photo { width:92px; height:122px; object-fit:cover; object-position:top center; border-radius:6px; flex-shrink:0; margin-left:20px; }
-  .contact { padding:14px 44px 0; font-size:14px; color:#252525; }
+  html { scroll-behavior:smooth; }
+  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; color:#252525; background:#eef2f5; line-height:1.55; }
+
+  /* ===== Nav ===== */
+  nav { position:sticky; top:0; z-index:10; background:#fff; border-bottom:1px solid #d7e0ea; }
+  .nav-inner { max-width:900px; margin:0 auto; padding:12px 24px; display:flex; justify-content:space-between; align-items:center; }
+  .nav-brand { font-weight:700; color:#1f3863; font-size:15px; letter-spacing:.4px; }
+  .nav-links a { color:#33475e; text-decoration:none; font-size:14px; margin-left:20px; font-weight:600; }
+  .nav-links a:hover { color:#1f3863; text-decoration:underline; }
+
+  .wrap { max-width:900px; margin:0 auto; background:#fff; box-shadow:0 0 18px rgba(0,0,0,.08); }
+
+  /* ===== Hero ===== */
+  .hero { display:flex; justify-content:space-between; align-items:flex-start; padding:44px 44px 6px; }
+  .hero h1 { font-size:38px; color:#1f3863; line-height:1.08; }
+  .hero .role { font-size:14px; font-weight:700; color:#595959; letter-spacing:2px; margin-top:8px; }
+  .hero .tagline { font-size:17px; color:#33475e; margin-top:14px; max-width:560px; }
+  .hero .tagline b { color:#1f3863; }
+  .photo { width:104px; height:138px; object-fit:cover; object-position:top center; border-radius:8px; flex-shrink:0; margin-left:22px; border:1px solid #d7e0ea; }
+  .contact { padding:12px 44px 0; font-size:14px; }
   .contact .sep { color:#808080; margin:0 8px; }
   .contact a { color:#1f3863; }
   .buttons { padding:16px 44px 0; display:flex; gap:10px; flex-wrap:wrap; }
-  .btn { display:inline-block; padding:8px 18px; border-radius:4px; font-size:14px; font-weight:700; text-decoration:none; }
+  .btn { display:inline-block; padding:9px 20px; border-radius:4px; font-size:14.5px; font-weight:700; text-decoration:none; }
   .btn-primary { background:#1f3863; color:#fff; }
   .btn-outline { border:1.5px solid #1f3863; color:#1f3863; background:#fff; }
-  hr.main { border:none; border-top:2px solid #1f3863; margin:22px 44px 0; }
-  section { padding:10px 44px 4px; }
-  h2 { font-size:16px; font-weight:700; color:#1f497d; letter-spacing:.5px; text-transform:uppercase; border-bottom:1px solid #808080; padding-bottom:5px; margin:22px 0 12px; }
-  p { font-size:15px; text-align:justify; margin-bottom:8px; }
-  ul { margin-left:20px; margin-bottom:8px; }
+  .btn:hover { opacity:.88; }
+  hr.main { border:none; border-top:2px solid #1f3863; margin:24px 44px 0; }
+
+  section { padding:8px 44px 6px; scroll-margin-top:70px; }
+  h2 { font-size:16px; font-weight:700; color:#1f497d; letter-spacing:.6px; text-transform:uppercase; border-bottom:1px solid #808080; padding-bottom:5px; margin:26px 0 14px; }
+  p { font-size:15px; text-align:justify; margin-bottom:9px; }
+  ul { margin-left:20px; margin-bottom:9px; }
   li { font-size:15px; margin-bottom:5px; text-align:justify; }
-  .proj-title { font-size:17px; font-weight:700; margin-top:16px; }
-  .proj-role { font-size:13.5px; font-style:italic; color:#595959; margin-bottom:8px; }
-  .screenshot { width:100%; border:1px solid #c9d4e0; border-radius:6px; margin:10px 0 12px; display:block; }
-  .tech { font-size:13.5px; font-style:italic; color:#595959; margin-bottom:14px; }
-  .skills p { font-size:15px; margin-bottom:4px; text-align:left; }
+
+  /* ===== Project cards ===== */
+  .card { border:1px solid #d7e0ea; border-radius:10px; padding:22px; margin-bottom:26px; background:#fdfefe; }
+  .proj-title { font-size:19px; font-weight:700; color:#1f3863; }
+  .proj-role { font-size:13.5px; font-style:italic; color:#595959; margin:3px 0 10px; }
+  .proj-role a { color:#1f3863; }
+  .screenshot { width:100%; border:1px solid #c9d4e0; border-radius:8px; display:block; margin:8px 0 12px; }
+  .gallery { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin:10px 0 6px; }
+  .gallery figure { margin:0; }
+  .gallery img { width:100%; height:230px; object-fit:cover; border-radius:8px; border:1px solid #c9d4e0; display:block; }
+  .gallery.wide img { height:300px; }
+  figcaption { font-size:12.5px; color:#595959; font-style:italic; margin-top:5px; text-align:center; }
+  .tags { margin:10px 0 4px; }
+  .tag { display:inline-block; border:1px solid #9fb3c8; color:#1f3863; border-radius:20px; padding:2px 11px; font-size:12.5px; font-weight:600; margin:0 5px 6px 0; background:#eef3f8; }
+  .proj-links { margin-top:8px; font-size:14.5px; }
+  .proj-links a { color:#1f3863; font-weight:700; margin-right:18px; }
+
+  .skills-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px 28px; }
+  .skills p { font-size:14.5px; margin-bottom:7px; text-align:left; }
   .skills b { color:#1f3863; }
-  footer { padding:26px 44px 38px; font-size:13.5px; color:#595959; text-align:center; }
-  footer a { color:#1f3863; }
+
+  footer { padding:30px 44px 40px; text-align:center; font-size:14px; color:#595959; }
+  footer .foot-title { font-size:17px; font-weight:700; color:#1f3863; margin-bottom:8px; }
+  footer a { color:#1f3863; font-weight:700; }
+
   @media (max-width:640px) {
-    header, section, .contact, .buttons { padding-left:22px; padding-right:22px; }
+    .hero, section, .contact, .buttons, footer { padding-left:22px; padding-right:22px; }
     hr.main { margin-left:22px; margin-right:22px; }
-    h1 { font-size:25px; }
-    .photo { width:70px; height:93px; }
+    .hero { padding-top:30px; }
+    .hero h1 { font-size:28px; }
+    .photo { width:74px; height:98px; }
+    .gallery { grid-template-columns:1fr; }
+    .gallery img, .gallery.wide img { height:220px; }
+    .skills-grid { grid-template-columns:1fr; }
+    .nav-links a { margin-left:12px; font-size:13px; }
   }
-  @media print { body { background:#fff; } .wrap { box-shadow:none; } .buttons { display:none; } }
+  @media print { nav, .buttons { display:none; } body { background:#fff; } .wrap { box-shadow:none; } }
 </style>
 </head>
 <body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-brand">PHAN CÔNG PHƯỚC</div>
+    <div class="nav-links">
+      <a href="#gioi-thieu">Giới thiệu</a>
+      <a href="#du-an">Dự án</a>
+      <a href="#ky-nang">Kỹ năng</a>
+      <a href="#lien-he">Liên hệ</a>
+    </div>
+  </div>
+</nav>
+
 <div class="wrap">
 
-  <header>
+  <div class="hero">
     <div>
-      <h1>PHAN CÔNG PHƯỚC</h1>
-      <div class="subtitle">FRESHER WEB / APP DEVELOPER (FULLSTACK)</div>
+      <h1>Phan Công Phước</h1>
+      <div class="role">FRESHER WEB / APP DEVELOPER (FULLSTACK)</div>
+      <p class="tagline">Mình xây dựng <b>hệ thống web phục vụ công việc hằng ngày</b> — từ nền tảng quản lý thực tập cho Khoa CNTT đến website giới thiệu sản phẩm cho cửa hàng F&amp;B tại Đà Nẵng.</p>
     </div>
     <img class="photo" src="photo.jpg" alt="Phan Công Phước">
-  </header>
+  </div>
 
   <div class="contact">
-    +84 931 907 572<span class="sep">|</span>phancongphuoc241204@gmail.com<span class="sep">|</span>Đà Nẵng, Việt Nam<span class="sep">|</span><a href="https://github.com/CongPhuoc-gum">github.com/CongPhuoc-gum</a>
+    +84 931 907 572<span class="sep">|</span>phancongphuoc241204@gmail.com<span class="sep">|</span>Đà Nẵng, Việt Nam<span class="sep">|</span><a href="https://github.com/CongPhuoc-gum" target="_blank" rel="noopener">github.com/CongPhuoc-gum</a>
   </div>
 
   <div class="buttons">
     <a class="btn btn-primary" href="https://ojt-ute.vercel.app" target="_blank" rel="noopener">Xem demo OJT</a>
-    <a class="btn btn-outline" href="https://github.com/CongPhuoc-gum/QuanLyThucTapKhoaCNTT" target="_blank" rel="noopener">Mã nguồn OJT trên GitHub</a>
+    <a class="btn btn-outline" href="https://github.com/CongPhuoc-gum/QuanLyThucTapKhoaCNTT" target="_blank" rel="noopener">Mã nguồn trên GitHub</a>
     <a class="btn btn-outline" href="mailto:phancongphuoc241204@gmail.com">Gửi email cho mình</a>
   </div>
 
   <hr class="main">
 
-  <section>
+  <section id="gioi-thieu">
     <h2>Giới thiệu</h2>
-    <p>Sinh viên năm cuối chuyên ngành Công nghệ thông tin tại Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (UTE-UDN), định hướng nghề nghiệp Fullstack Developer. Mình có kinh nghiệm tham gia phát triển website giới thiệu và bán sản phẩm cho một cửa hàng F&amp;B tại Đà Nẵng, xây dựng hệ thống quản lý với quy trình duyệt nhiều cấp và phân quyền theo vai trò, thiết kế RESTful API và cơ sở dữ liệu. Nền tảng vững về OOP, cấu trúc dữ liệu &amp; giải thuật và SQL; có kinh nghiệm sử dụng AI coding agent hỗ trợ lập trình. Mình đang tìm kiếm cơ hội việc làm ở vị trí Fresher Fullstack và mong muốn gắn bó, phát triển lâu dài trong môi trường kỹ thuật chuyên nghiệp.</p>
+    <p>Sinh viên năm cuối chuyên ngành Công nghệ thông tin tại Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (UTE-UDN), định hướng nghề nghiệp Fullstack Developer. Mình có kinh nghiệm tham gia phát triển website giới thiệu và bán sản phẩm cho một cửa hàng F&amp;B tại Đà Nẵng, xây dựng hệ thống quản lý với quy trình duyệt nhiều cấp và phân quyền theo vai trò, thiết kế RESTful API và cơ sở dữ liệu.</p>
+    <p>Nền tảng vững về OOP, cấu trúc dữ liệu &amp; giải thuật và SQL; có kinh nghiệm sử dụng AI coding agent hỗ trợ lập trình. Mình đang tìm kiếm cơ hội việc làm ở vị trí Fresher Fullstack và mong muốn gắn bó, phát triển lâu dài trong môi trường kỹ thuật chuyên nghiệp.</p>
   </section>
 
-  <section>
+  <section id="du-an">
     <h2>Dự án tiêu biểu</h2>
 
-    <div class="proj-title">OJT — Hệ thống Quản lý Thực tập Khoa CNTT (UTE)</div>
-    <div class="proj-role">Fullstack Developer · 2026 · <a href="https://ojt-ute.vercel.app" target="_blank" rel="noopener">ojt-ute.vercel.app</a></div>
-    <img class="screenshot" src="ojt-demo.png" alt="Giao diện trang chủ hệ thống OJT">
-    <p>Hệ thống hỗ trợ toàn bộ quy trình thực tập của sinh viên Khoa CNTT: tạo đợt thực tập, sinh viên nộp hồ sơ/CV, doanh nghiệp và mentor duyệt, nộp nhật ký tuần báo, nghiệm thu và chấm điểm theo rubric — với 5 vai trò người dùng (Sinh viên, HR doanh nghiệp, Mentor, Giảng viên, Admin Khoa), mỗi vai trò chỉ xem và thao tác đúng phạm vi dữ liệu của mình.</p>
-    <ul>
-      <li>Backend ASP.NET Core theo Clean Architecture: EF Core, PostgreSQL, Redis, JWT (access + refresh token), ghi nhật ký thao tác (audit log).</li>
-      <li>Frontend React + TypeScript + Ant Design, phân quyền giao diện theo vai trò.</li>
-      <li>215 unit test đạt toàn bộ; đóng gói Docker Compose, triển khai demo trực tuyến.</li>
-    </ul>
-    <p class="tech">Tech stack: ASP.NET Core 8 · React · TypeScript · PostgreSQL · Redis · Docker · Vercel — <a href="https://github.com/CongPhuoc-gum/QuanLyThucTapKhoaCNTT" target="_blank" rel="noopener">Mã nguồn trên GitHub</a></p>
+    <div class="card">
+      <div class="proj-title">OJT — Hệ thống Quản lý Thực tập Khoa CNTT (UTE)</div>
+      <div class="proj-role">Fullstack Developer · 2026 · <a href="https://ojt-ute.vercel.app" target="_blank" rel="noopener">ojt-ute.vercel.app</a></div>
+      <img class="screenshot" src="ojt-demo.png" alt="Giao diện trang chủ hệ thống OJT">
+      <p>Hệ thống hỗ trợ toàn bộ quy trình thực tập của sinh viên Khoa CNTT: tạo đợt thực tập, sinh viên nộp hồ sơ/CV, doanh nghiệp và mentor duyệt, nộp nhật ký tuần báo, nghiệm thu và chấm điểm theo rubric — với 5 vai trò người dùng (Sinh viên, HR doanh nghiệp, Mentor, Giảng viên, Admin Khoa), mỗi vai trò chỉ xem và thao tác đúng phạm vi dữ liệu của mình.</p>
+      <ul>
+        <li>Backend ASP.NET Core theo Clean Architecture: EF Core, PostgreSQL, Redis, JWT (access + refresh token), ghi nhật ký thao tác (audit log).</li>
+        <li>Frontend React + TypeScript + Ant Design, phân quyền giao diện theo vai trò.</li>
+        <li>215 unit test đạt toàn bộ; đóng gói Docker Compose, triển khai demo trực tuyến.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">ASP.NET Core 8</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Docker</span><span class="tag">Vercel</span>
+      </div>
+      <div class="proj-links">
+        <a href="https://ojt-ute.vercel.app" target="_blank" rel="noopener">Demo trực tuyến ↗</a>
+        <a href="https://github.com/CongPhuoc-gum/QuanLyThucTapKhoaCNTT" target="_blank" rel="noopener">Mã nguồn GitHub ↗</a>
+      </div>
+    </div>
 
-    <div class="proj-title">Bà Lan (Đà Nẵng) — Website giới thiệu &amp; bán sản phẩm cho cửa hàng F&amp;B</div>
-    <div class="proj-role">Fullstack Developer (tham gia phát triển) · 2026 · Dự án cửa hàng, mã nguồn private</div>
-    <p>Tham gia phát triển website giới thiệu và bán sản phẩm cho cửa hàng Bà Lan tại Đà Nẵng — tập trung phần giao diện phía khách hàng (hiển thị sản phẩm, thông tin cửa hàng), bao gồm phiên bản mùa Tết đang xây dựng. Ngoài ra hỗ trợ phát triển website giới thiệu tiệm bánh mì Bà Lan bằng Laravel/Blade.</p>
-    <p class="tech">Tech stack: TypeScript · Laravel/Blade</p>
+    <div class="card">
+      <div class="proj-title">Bà Lan (Đà Nẵng) — Website giới thiệu &amp; bán sản phẩm</div>
+      <div class="proj-role">Fullstack Developer (tham gia phát triển) · 2026 · Dự án cửa hàng F&amp;B, mã nguồn private nên chỉ giới thiệu qua hình ảnh từ website</div>
+
+      <div class="gallery wide">
+        <figure style="grid-column:1 / -1;">
+          <img src="balan-hero-spread.jpg" alt="Bàn món Tết Bà Lan">
+          <figcaption>Hình ảnh món ăn trên website Bà Lan — trưng bày sản phẩm (giai đoạn 1)</figcaption>
+        </figure>
+      </div>
+      <div class="gallery">
+        <figure>
+          <img src="balan-table-1.jpg" alt="Món ăn Bà Lan">
+        </figure>
+        <figure>
+          <img src="balan-table-2.jpg" alt="Món cuốn Bà Lan">
+        </figure>
+      </div>
+
+      <p style="margin-top:10px;">Tham gia phát triển website giới thiệu và bán sản phẩm cho cửa hàng Bà Lan tại Đà Nẵng — tập trung phần giao diện phía khách hàng. Giai đoạn hiện tại của website gồm: giới thiệu thương hiệu, trình bày menu sản phẩm, thông tin cửa hàng, câu chuyện thương hiệu, mục FAQ và form để khách để lại thông tin liên hệ đặt món (phiên bản mùa Tết đang xây dựng).</p>
+      <ul>
+        <li>Xây dựng giao diện hiển thị sản phẩm/món ăn theo bố cục mở đầu trang chủ và các khối giới thiệu.</li>
+        <li>Hỗ trợ phát triển website giới thiệu tiệm bánh mì Bà Lan bằng Laravel/Blade.</li>
+      </ul>
+      <div class="tags">
+        <span class="tag">Next.js</span><span class="tag">React 19</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Laravel/Blade</span>
+      </div>
+    </div>
   </section>
 
-  <section>
+  <section id="ky-nang">
     <h2>Kỹ năng</h2>
-    <div class="skills">
+    <div class="skills-grid skills">
       <p><b>Ngôn ngữ:</b> Java, PHP 8.2, C#, JavaScript (ES6), TypeScript</p>
       <p><b>Frontend:</b> React (Vite), HTML5, CSS3, Tailwind CSS, Ant Design, Bootstrap 5</p>
       <p><b>Backend:</b> Laravel 12, ASP.NET Core, Spring Boot, RESTful API, JWT Authentication, Socket.io</p>
@@ -108,9 +193,11 @@
     <p><b>Trường Đại học Sư phạm Kỹ thuật — Đại học Đà Nẵng (UTE-UDN)</b> — Sinh viên năm cuối<br>Chuyên ngành: Công nghệ thông tin</p>
   </section>
 
-  <footer>
-    Cảm ơn bạn đã xem portfolio. Liên hệ với mình qua email <a href="mailto:phancongphuoc241204@gmail.com">phancongphuoc241204@gmail.com</a> hoặc GitHub <a href="https://github.com/CongPhuoc-gum" target="_blank" rel="noopener">github.com/CongPhuoc-gum</a>.<br>
-    Phan Công Phước · Đà Nẵng, Việt Nam
+  <footer id="lien-he">
+    <div class="foot-title">Liên hệ với mình</div>
+    <p style="text-align:center;">Email: <a href="mailto:phancongphuoc241204@gmail.com">phancongphuoc241204@gmail.com</a> · Điện thoại: +84 931 907 572<br>
+    GitHub: <a href="https://github.com/CongPhuoc-gum" target="_blank" rel="noopener">github.com/CongPhuoc-gum</a> · Đà Nẵng, Việt Nam</p>
+    <p style="text-align:center; margin-top:10px;">Cảm ơn bạn đã xem portfolio — rất mong được trao đổi thêm! 🙌</p>
   </footer>
 
 </div>
